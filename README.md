@@ -14,7 +14,7 @@ because browsers only load JavaScript modules from a server.
 | `css/base.css` | Colours, fonts and shared things. The other css files each belong to one part of the page |
 | `js/main.js` | Starts every part |
 | `js/opening.js`, `js/contact.js` | The first and the last screen |
-| `js/living-painting/` | The canvases that paint themselves: `palettes.js` (colours), `brush.js` (inventing and drawing strokes), `living-painting.js` (time, colour changes, visitors painting) |
+| `js/living-painting/` | The canvases that paint themselves: `palettes.js` (colours), `brush.js` (inventing and drawing strokes), `living-painting.js` (time, visitors painting) |
 | `js/gallery/` | `walk.js` with `trail.js`, `columns.js` and `viewer.js` (full view). `gallery.js` connects them, `paintings.js` reads the list |
 | `js/scroll-effects/` | What happens on the way from one section to the next |
 | `js/browser.js` | Small helpers shared by all |
@@ -29,7 +29,7 @@ because browsers only load JavaScript modules from a server.
 | Site colours | top of `css/base.css` |
 | Colours of the living paintings | `js/living-painting/palettes.js` |
 | Their number of strokes | `STROKES` in `js/opening.js` and `js/contact.js` |
-| Their speed, and that of the colour changes | `PACE`, `FADE` and `REST` in `js/living-painting/living-painting.js` |
+| Their speed | `PACE` in `js/living-painting/living-painting.js` |
 | How far to scroll between two chosen paintings | the number 42 at `.walk` in `css/gallery.css` |
 | How the change between them looks | `.work` in `css/gallery.css` |
 | Speed of the columns | `SPEED` in `js/gallery/columns.js` |

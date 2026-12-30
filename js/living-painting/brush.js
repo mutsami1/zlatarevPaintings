@@ -14,11 +14,11 @@ const hexToRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 
 export class Brush {
   /**
-   * @param {string[][]} palettes sets of six hex colours
+   * @param {string[]} palette six hex colours
    * @param {number} seed the same seed always gives the same painting
    */
-  constructor(palettes, seed) {
-    this.palettes = palettes.map(palette => palette.map(hexToRgb));
+  constructor(palette, seed) {
+    this.palette = palette.map(hexToRgb);
     this.seed = seed >>> 0;
     this.width = 0; // of the canvas, in css pixels
     this.height = 0;
@@ -61,7 +61,7 @@ export class Brush {
         start: this.between(0, 0.03),
       };
     });
-    return { width, firstColour, secondColour, hairs, points: [], tints: {}, isByVisitor: false };
+    return { width, firstColour, secondColour, hairs, points: [], tints: null, isByVisitor: false };
   }
 
   /** The path of one movement of the arm: many short steps, each turned a little further than the last. */
@@ -104,12 +104,10 @@ export class Brush {
     return worst + Math.max(0, 0.8 - visible);
   }
 
-  /** Invents a whole painting: half of the strokes broad, then medium ones, then a few long thin lines. */
+  /** Invents a whole painting: half of the strokes broad, then narrower ones over them. */
   compose(room, count) {
     const scale = Math.min(1, (this.width / this.height) * 0.85); // narrower strokes on narrow screens
     const broad = Math.ceil(count / 2);
-    const thin = Math.max(count > 3 ? 1 : 0, Math.floor(count / 6));
-    const medium = Math.max(0, count - broad - thin);
     const top = room.top || 0;
     const height = (min, max) => top + (room.floor - top) * this.between(min, max);
     const composition = [];
@@ -144,7 +142,7 @@ export class Brush {
         );
       add(this.between(0.15, 0.27) * scale, path, false);
     }
-    for (let i = 0; i < medium; i++) {
+    for (let i = broad; i < count; i++) {
       const path = () =>
         this.curve(
           this.between(0.05, 0.95),
@@ -156,28 +154,16 @@ export class Brush {
         );
       add(this.between(0.05, 0.11) * scale, path, true);
     }
-    for (let i = 0; i < thin; i++) {
-      const path = () =>
-        this.curve(
-          this.between(0.05, 0.95),
-          height(0.15, 0.85),
-          this.between(0.8, 1.8),
-          this.between(-3.1, 3.1),
-          this.between(-3.6, 3.6),
-          this.between(0, 1),
-        );
-      add(this.between(0.006, 0.018) * scale, path, true);
-    }
     return composition;
   }
 
   /* ---- drawing ---- */
 
-  /** The colours of every hair of a stroke in one palette: its paint, and the light on it. Worked out once. */
-  tint(stroke, palette) {
-    if (stroke.tints[palette]) return stroke.tints[palette];
-    const first = this.palettes[palette][stroke.firstColour];
-    const second = this.palettes[palette][stroke.secondColour];
+  /** The colours of every hair of a stroke: its paint, and the light on it. Worked out once. */
+  tint(stroke) {
+    if (stroke.tints) return stroke.tints;
+    const first = this.palette[stroke.firstColour];
+    const second = this.palette[stroke.secondColour];
     const colour = (hair, towardsWhite) => {
       const channels = first.map((value, i) => {
         const mixed = value + (second[i] - value) * hair.mix + hair.lightness;
@@ -185,11 +171,11 @@ export class Brush {
       });
       return `rgb(${channels})`;
     };
-    stroke.tints[palette] = stroke.hairs.map(hair => ({
+    stroke.tints = stroke.hairs.map(hair => ({
       paint: colour(hair, 0),
       light: hair.catchesLight ? colour(hair, 0.42) : '',
     }));
-    return stroke.tints[palette];
+    return stroke.tints;
   }
 
   /** The piece of a stroke between two of its points, in pixels, with the direction that lies across it. */
@@ -221,14 +207,14 @@ export class Brush {
   }
 
   /** Draws a stroke from one point to another. Every hair is one continuous line. */
-  draw(context, stroke, palette, from, to) {
+  draw(context, stroke, from, to) {
     const start = Math.max(1, from);
     const end = Math.min(to, stroke.points.length);
     if (start >= end) return;
     const spots = this.section(stroke, start, end);
     if (!spots.length) return;
     const half = (stroke.width * this.height) / 2;
-    const tints = this.tint(stroke, palette);
+    const tints = this.tint(stroke);
 
     const line = (hair, shiftX, shiftY) => {
       const offset = hair.across * half * 2;

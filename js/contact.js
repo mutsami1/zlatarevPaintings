@@ -9,7 +9,7 @@ const DELAY = 1; // seconds between arriving here and the first stroke
 
 function startPainting(contact) {
   const heading = contact.querySelector('h2');
-  const canvas = contact.querySelector('.live');
+  const canvas = contact.querySelector('canvas');
   const room = ({ height }) => {
     const above = -canvas.offsetTop; // the canvas starts above the section
     const padding = parseFloat(getComputedStyle(heading).paddingTop);

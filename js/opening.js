@@ -4,7 +4,7 @@ import { byId, element } from './browser.js';
 import { livingPainting } from './living-painting/living-painting.js';
 import { DAY } from './living-painting/palettes.js';
 
-const STROKES = 6;
+const STROKES = 5;
 
 /** Every letter gets its own box with its number, so that css can let them rise one after the other. */
 function splitIntoLetters(title) {
@@ -32,6 +32,6 @@ export function startOpening() {
     menuX: (menu.offsetLeft - 10) / width,
     menuY: menu.offsetHeight / height,
   });
-  const painting = livingPainting(hero, { palettes: DAY, strokes: STROKES, room, changesColour: true });
+  const painting = livingPainting(hero, { palettes: DAY, strokes: STROKES, room });
   byId('again').addEventListener('click', painting.restart);
 }
