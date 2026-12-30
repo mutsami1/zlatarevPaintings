@@ -1,0 +1,185 @@
+/* Fonts, colours and everything that is shared */
+
+/* Sofia Sans: drawn by Bulgarian type designers for the city of Sofia. Latin + Cyrillic. */
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url(../fonts/sofia-sans-cyrillic-wght-normal.woff2) format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url(../fonts/sofia-sans-latin-wght-normal.woff2) format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: 'Sofia XC';
+  src: url(../fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+}
+@font-face {
+  font-family: 'Sofia XC';
+  src: url(../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #2a1038; /* aubergine: all text */
+  --ground: #fff; /* primed canvas */
+  --field: #f7bd12; /* cadmium yellow: the statement */
+  --petal: #f6c9da; /* text on aubergine */
+  --wall: #e9e4ee; /* the gallery wall, until a painting gives it a colour (js/gallery/paintings.js) */
+  --edge: min(22vh, 34vw); /* height of the stroke between sections */
+  --gutter: clamp(18px, 4vw, 64px);
+  --display: 'Sofia XC', 'Arial Narrow', sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+main {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 18px/1.55 'Sofia Sans',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+h2 {
+  font: 800 clamp(40px, 5.5vw, 76px)/0.95 var(--display);
+}
+
+/* the faint weave of canvas: in the opening and About, and in the sweep that leads into About.
+   The paintings, the yellow statement and Contact stay flat */
+.hero,
+.about {
+  --thread: rgb(42 16 56/0.03);
+  background-image:
+    repeating-linear-gradient(180deg, var(--thread) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px 4px);
+}
+.hero,
+.about {
+  background-color: var(--ground);
+}
+.edge rect {
+  fill: var(--thread, transparent);
+}
+
+/* the round-ended button */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+.pill:active {
+  background: var(--field);
+  color: var(--ink);
+}
+/* each section is brushed over the last in one broad sweep (js/scroll-effects/sweeps.js) */
+.wall,
+.statement,
+.about,
+.contact {
+  position: relative;
+  z-index: 1;
+}
+.edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: var(--edge);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* things that arrive as you reach them; only hidden once js/main.js has added "moves" */
+.moves .fade {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.9s ease,
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.moves .in .fade {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

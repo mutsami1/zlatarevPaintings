@@ -1,0 +1,144 @@
+/* The full view of one painting (js/gallery/viewer.js) */
+
+/* full view: the page behind cannot scroll, and its scrollbar is gone, until the painting is closed */
+html.looking {
+  overflow: hidden;
+}
+dialog,
+.stage {
+  overscroll-behavior: contain;
+}
+dialog {
+  --bar: 112px;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: var(--wall);
+  color: var(--ink);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: 16px;
+}
+/* --max-width keeps a small photo from being blown up until it blurs */
+.stage img {
+  margin: auto;
+  width: min(100%, calc((100vh - var(--bar)) * var(--ratio)), var(--max-width));
+  width: min(100%, calc((100dvh - var(--bar)) * var(--ratio)), var(--max-width));
+  aspect-ratio: var(--ratio);
+  cursor: zoom-in;
+}
+.stage.close-up {
+  padding: 0;
+}
+.stage.close-up img {
+  width: max(100%, min(max(200vw, 1600px), var(--max-width) * 1.2));
+  flex: none;
+  cursor: zoom-out;
+}
+/* the painting grows from its place on the wall */
+::view-transition-group(painting) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.15, 1);
+  z-index: 2;
+}
+::view-transition-old(painting),
+::view-transition-new(painting) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px var(--gutter) 16px;
+}
+.bar p {
+  font-size: 16px;
+  line-height: 1.35;
+  margin-right: auto;
+}
+.bar b {
+  display: block;
+  font: 750 26px/1.05 var(--display);
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  .steps button:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+.steps button:active {
+  background: var(--field);
+  color: var(--ink);
+}
+.steps svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  dialog {
+    --bar: 128px;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bar p {
+    flex: 1 0 100%;
+  }
+  .bar .pill {
+    margin-right: auto;
+    padding: 0 14px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .bar .steps {
+    gap: 6px;
+  }
+  .bar .steps button {
+    width: 44px;
+    height: 44px;
+  }
+}

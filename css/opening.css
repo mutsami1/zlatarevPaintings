@@ -1,0 +1,126 @@
+/* The top of the page */
+
+/* opening: the painting lies over the whole screen, the name included */
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+.hero nav {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+  padding: 10px var(--gutter);
+}
+.hero nav a {
+  padding: 10px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+.hero nav a:hover {
+  text-decoration: underline;
+}
+#again {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  margin: auto var(--gutter) 6px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--ground);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  #again:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+#again:active {
+  background: var(--field);
+  color: var(--ink);
+}
+h1 {
+  font: 850 min(19.6vw, 40svh)/0.8 var(--display);
+  padding: 0.12em var(--gutter) 0.13em;
+  white-space: nowrap;
+  margin-left: -0.02em;
+  clip-path: inset(0 -1em 0 0);
+}
+h1 span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.moves h1 span span {
+  animation: rise 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+/* a quiet hint that there is more below; js/scroll-effects/arrivals.js fades it out with the first bit of scrolling */
+.down {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 52px;
+  margin: -6px 0 10px;
+}
+.down svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 2.8s ease-in-out 1.6s infinite;
+}
+.moves .down svg {
+  animation:
+    rise-in 0.9s ease 1.4s backwards,
+    nudge 2.8s ease-in-out 2.4s infinite;
+}
+@keyframes nudge {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  28% {
+    transform: translateY(7px);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: min(33vw, 24svh);
+    white-space: normal;
+    width: min-content;
+    line-height: 0.86;
+  }
+}

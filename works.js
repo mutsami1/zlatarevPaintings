@@ -1,5 +1,5 @@
 /* The paintings. Edit titles, years, sizes and wall colours here. "featured": 1, 2, 3 ... puts one in the walk. */
-window.WORKS = [
+export const works = [
  {
   "source": "Citadel 40-50cm.JPG",
   "title": "Citadel",

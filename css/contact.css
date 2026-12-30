@@ -1,0 +1,152 @@
+/* The foot of the page */
+
+/* contact */
+.contact .edge {
+  fill: var(--ink);
+}
+/* a second painting closes the page, on a dark ground. Its canvas reaches up into the sweep above the section,
+   and js/scroll-effects/sweeps.js trims it to the shape of that sweep */
+.moves .contact canvas {
+  top: calc(1px - var(--edge));
+  bottom: auto;
+  height: calc(100% + var(--edge) - 1px);
+}
+.contact {
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--petal);
+  padding: 0 var(--gutter) 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 0 clamp(32px, 6vw, 100px);
+  background-color: var(--ink);
+}
+.contact h2 {
+  font-size: min(17vw, 34svh);
+  font-weight: 850;
+  line-height: 0.8;
+  margin-left: -0.02em;
+  padding: 56svh 0 0.1em;
+}
+/* the word is drawn as a shape (outlines of the same font): text this large gets coloured, soft edges on Windows.
+   To change the word, remove class "drawn" and the svg in index.html, and it is ordinary text again */
+.contact .drawn {
+  position: relative;
+  color: transparent;
+}
+.drawn svg {
+  position: absolute;
+  left: 0;
+  bottom: calc(0.1em + 0.1em);
+  height: 1em;
+  width: 2.595em;
+  overflow: visible;
+  fill: var(--petal);
+  pointer-events: none;
+}
+.reach {
+  position: relative;
+  z-index: 3;
+  justify-self: end;
+  padding-bottom: 10px;
+}
+.mail {
+  display: inline-block;
+  font: 700 clamp(32px, 3.2vw, 46px)/1.1 var(--display);
+  text-decoration: none;
+  padding: 4px 0;
+}
+.mail:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+.contact dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin-top: 24px;
+}
+.contact dt {
+  font-size: 16px;
+}
+.contact dd {
+  font-size: 20px;
+}
+/* phone numbers are plain text; phones and tablets also get a button that copies them (js/contact.js) */
+.contact dd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+}
+.copy {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid currentColor;
+    border-radius: 22px;
+    background: none;
+    font-size: 15px;
+    font-weight: 600;
+    touch-action: manipulation;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .copy.done {
+    background: var(--field);
+    border-color: var(--field);
+    color: var(--ink);
+  }
+}
+.copy svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.copy .i-done,
+.copy.done .i-copy {
+  display: none;
+}
+.copy.done .i-done {
+  display: inline;
+}
+.foot {
+  position: relative;
+  z-index: 3;
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(24px, 4vh, 44px);
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+  }
+  .contact h2 {
+    font-size: 32vw;
+    padding-top: 44svh;
+  }
+  .reach {
+    justify-self: start;
+    padding-top: 20px;
+  }
+}

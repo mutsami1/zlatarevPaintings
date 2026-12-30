@@ -9,7 +9,14 @@
 <!-- PREVIEW ONLY: delete the next line when the site goes live, or Google will never list it -->
 <meta name="robots" content="noindex">
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/opening.css">
+<link rel="stylesheet" href="css/living-painting.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/viewer.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/contact.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
 
@@ -30,15 +37,16 @@
   <section class="wall" id="paintings" aria-labelledby="h-paintings">
     <h2 id="h-paintings">Paintings</h2>
     <p class="medium">Acrylic and oil on canvas</p>
+    <noscript><p class="medium">JavaScript is switched off in your browser, so the paintings cannot be shown here.</p></noscript>
     <div class="walk" id="walk"></div>
     <div class="all-head">
-      <h3 id="all-title">All paintings</h3>
+      <h3 id="h-all">All paintings</h3>
       <button type="button" class="pill" id="more" aria-expanded="false"></button>
     </div>
     <div class="columns" id="columns"></div>
   </section>
 
-  <section class="statement" aria-label="About the paintings">
+  <section class="statement" id="statement" aria-label="About the paintings">
     <p>The paintings are created from an inner impulse, without a specific idea drawn in advance. Everything is born on the canvas at the moment of creation. Gradually, associations are formed. Everyone can interpret them in their own way.</p>
     <p>Just as a musician who plays instrumental music, for example jazz, can hardly name what exactly he wants to say with a melody that flows from the heart, so these works cannot be explained in specific words.</p>
     <p class="last">A fantasy of illusions and feelings.</p>
@@ -66,29 +74,25 @@
   <div class="reach">
     <a class="mail" href="mailto:zlativo@gmail.com">zlativo@gmail.com</a>
     <dl>
-      <div><dt>Croatia</dt><dd>+385 92 501 1687<button type="button" class="copy" data-number="+385 92 501 1687" aria-label="Copy the Croatian number"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM5 15H4V4h11v1"/><path class="i-done" d="M5 13l5 5L20 7"/></svg><span role="status">Copy</span></button></dd></div>
-      <div><dt>Bulgaria</dt><dd>+359 877 668 783<button type="button" class="copy" data-number="+359 877 668 783" aria-label="Copy the Bulgarian number"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM5 15H4V4h11v1"/><path class="i-done" d="M5 13l5 5L20 7"/></svg><span role="status">Copy</span></button></dd></div>
+      <div><dt>Croatia</dt><dd>+385 92 501 1687<button type="button" class="copy" aria-label="Copy the Croatian number"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM5 15H4V4h11v1"/><path class="i-done" d="M5 13l5 5L20 7"/></svg><span role="status">Copy</span></button></dd></div>
+      <div><dt>Bulgaria</dt><dd>+359 877 668 783<button type="button" class="copy" aria-label="Copy the Bulgarian number"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM5 15H4V4h11v1"/><path class="i-done" d="M5 13l5 5L20 7"/></svg><span role="status">Copy</span></button></dd></div>
     </dl>
   </div>
   <p class="foot"><span>All paintings © Ivaylo Zlatarev, acrylic and oil on canvas</span><a href="#top">Back to the top</a></p>
 </footer>
 
 <dialog id="viewer" aria-label="Painting, full view">
-  <div class="stage" id="stage"><img id="big" alt=""></div>
+  <div class="stage" id="viewer-stage"><img id="viewer-picture" alt=""></div>
   <div class="bar">
-    <p id="bigcap"></p>
-    <a class="pill" id="ask">Ask about this painting</a>
+    <p id="viewer-caption"></p>
+    <a class="pill" id="viewer-ask">Ask about this painting</a>
     <div class="steps">
-      <button type="button" id="vprev" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-      <button type="button" id="vnext" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-      <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button type="button" id="viewer-previous" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button type="button" id="viewer-next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      <button type="button" id="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
   </div>
 </dialog>
 
-<script src="works.js"></script>
-<script src="js/brush.js"></script>
-<script src="js/main.js"></script>
-<script src="js/scroll.js"></script>
 </body>
 </html>
