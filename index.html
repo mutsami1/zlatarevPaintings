@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/base.css?v=de64c796">
 <link rel="stylesheet" href="css/opening.css?v=8ae68d9c">
 <link rel="stylesheet" href="css/living-painting.css?v=3cad6372">
-<link rel="stylesheet" href="css/gallery.css?v=cbfbb0a4">
+<link rel="stylesheet" href="css/gallery.css?v=696cb9aa">
 <link rel="stylesheet" href="css/viewer.css?v=d8d675ac">
 <link rel="stylesheet" href="css/about.css?v=2ed0487d">
 <link rel="stylesheet" href="css/contact.css?v=69f0b336">
@@ -23,12 +23,12 @@
     "./works.js": "./works.js?v=05e5eb70",
     "./js/browser.js": "./js/browser.js?v=bbcde145",
     "./js/contact.js": "./js/contact.js?v=8c1d6be4",
-    "./js/gallery/columns.js": "./js/gallery/columns.js?v=cb6037f4",
-    "./js/gallery/gallery.js": "./js/gallery/gallery.js?v=f3cf3b96",
+    "./js/gallery/columns.js": "./js/gallery/columns.js?v=affe73e0",
+    "./js/gallery/gallery.js": "./js/gallery/gallery.js?v=1fa9cec7",
     "./js/gallery/paintings.js": "./js/gallery/paintings.js?v=7403b788",
     "./js/gallery/trail.js": "./js/gallery/trail.js?v=cedeef87",
     "./js/gallery/viewer.js": "./js/gallery/viewer.js?v=1232c2bc",
-    "./js/gallery/walk.js": "./js/gallery/walk.js?v=3a08e453",
+    "./js/gallery/walk.js": "./js/gallery/walk.js?v=408c367e",
     "./js/living-painting/brush.js": "./js/living-painting/brush.js?v=640b198b",
     "./js/living-painting/living-painting.js": "./js/living-painting/living-painting.js?v=0dccaf53",
     "./js/living-painting/palettes.js": "./js/living-painting/palettes.js?v=e738dede",
@@ -64,9 +64,11 @@
     <div class="walk" id="walk"></div>
     <div class="all-head">
       <h3 id="h-all">All paintings</h3>
-      <button type="button" class="pill" id="more" aria-expanded="false"></button>
     </div>
-    <div class="columns" id="columns"></div>
+    <div class="all">
+      <div class="columns" id="columns"></div>
+      <button type="button" class="more" id="more" aria-expanded="false" aria-controls="columns"></button>
+    </div>
   </section>
 
   <section class="statement" id="statement" aria-label="About the paintings">

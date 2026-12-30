@@ -86,6 +86,19 @@
     0 1px 2px rgb(20 10 25/0.4),
     0 28px 50px -18px rgb(20 10 25/0.6);
 }
+/* the size and the button hang at the same height for every painting: a longer title grows upwards */
+.label {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 50% auto 1fr;
+  justify-items: start;
+}
+.label h3 {
+  align-self: end;
+}
+.label .pill {
+  align-self: start;
+}
 .work h3 {
   font: 850 clamp(44px, 5.4vw, 92px)/0.88 var(--display);
   text-wrap: balance;
@@ -209,11 +222,6 @@
   }
 }
 .all-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
   padding: 16vh var(--gutter) 24px;
 }
 .all-head h3 {
@@ -227,21 +235,61 @@
   height: 100svh;
   overflow: hidden;
   padding: 0 var(--gap);
-  -webkit-mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
-  mask: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  --fade: linear-gradient(transparent, #000 9%, #000 76%, transparent 97%);
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+/* the way to the whole gallery. It comes along at the foot of the screen for as long as the paintings are in view */
+.more {
+  position: sticky;
+  z-index: 1;
+  bottom: 28px;
+  display: block;
+  margin: -92px auto 28px;
+  min-height: 64px;
+  padding: 0 38px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--ink);
+  color: #fff;
+  font: 750 26px/1 var(--display);
+  white-space: nowrap;
+  box-shadow: 0 10px 30px -8px rgb(20 10 25/0.55);
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+/* everything is shown: it waits at the end, and does not cover the paintings */
+.columns.still + .more {
+  position: static;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 24px;
+  font-size: 20px;
+}
+@media (hover: hover) {
+  .more:hover {
+    background: var(--field);
+    color: var(--ink);
+  }
+}
+.more:active {
+  background: var(--field);
+  color: var(--ink);
 }
 .column {
   flex: 1;
   will-change: transform;
 }
-.columns.all {
+.columns.still {
   height: auto;
   overflow: visible;
   align-items: flex-start;
   -webkit-mask: none;
   mask: none;
 }
-.columns.all .column {
+.columns.still .column {
   will-change: auto;
 }
 .column button {
@@ -307,10 +355,16 @@
   .work {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
+    /* one place for every picture, and room for a title of two lines, so that nothing moves from one to the next */
+    grid-template-rows: 56vh 180px;
     gap: 24px;
     padding: 20px var(--gutter);
   }
+  .label {
+    display: block;
+  }
   .work .hang {
+    align-self: end;
     justify-self: start;
     width: min(100%, calc(56vh * var(--ratio)), var(--max-width));
   }

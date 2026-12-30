@@ -1,11 +1,12 @@
 /* All paintings, in columns that move slowly past each other: up, down, up. The column under the mouse stands still.
-   "Show all" lays every painting out once instead, to scroll through. */
+   The big button lays every painting out once instead, to scroll through. */
 
-import { prefersCalm, isPhone, byId, element } from '../browser.js';
+import { prefersCalm, isPhone, byId, element, jumpTo } from '../browser.js';
 import { works, titleOf, detailsOf, descriptionOf, setProportions, colourWall } from './paintings.js';
 
 const SPEED = 16; // of the columns, in pixels a second
 const FIRST_POSITIONS = [0.12, 0.45, 0.3]; // where each column starts, as part of its length, so that no rows form
+const SPACE_ABOVE = 28; // pixels left above the heading when the page goes there
 const FEW = 4; // with fewer paintings per column than this, every column shows all of them
 
 /**
@@ -98,7 +99,7 @@ export function createColumns({ open, isViewerBusy, isWalkInView }) {
 
   const build = () => {
     const count = isPhone.matches ? 2 : 3;
-    box.classList.toggle('all', isShowingAll);
+    box.classList.toggle('still', isShowingAll);
     if (isShowingAll) buildAll(count);
     else buildMoving(count);
   };
@@ -223,15 +224,35 @@ export function createColumns({ open, isViewerBusy, isWalkInView }) {
     isPhone.addEventListener('change', build);
   };
 
-  const label = () => {
-    button.textContent = isShowingAll ? 'Show fewer' : `Show all ${works.length}`;
-    button.ariaExpanded = isShowingAll;
+  /* ---- everything, or the moving columns ---- */
+
+  /** Where the page has to be scrolled to for the heading to stand at the top of the screen. */
+  const position = () => {
+    const heading = document.querySelector('.all-head');
+    const padding = parseFloat(getComputedStyle(heading).paddingTop);
+    return scrollY + heading.getBoundingClientRect().top + padding - SPACE_ABOVE;
   };
-  button.onclick = () => {
-    isShowingAll = !isShowingAll;
+
+  const showAll = shouldShow => {
+    if (shouldShow === isShowingAll) return;
+    isShowingAll = shouldShow;
     hold();
     build();
     label();
+  };
+
+  const label = () => {
+    button.textContent = isShowingAll ? 'Show fewer' : `See all ${works.length} paintings`;
+    button.ariaExpanded = isShowingAll;
+  };
+
+  button.onclick = () => {
+    const change = () => {
+      showAll(!isShowingAll);
+      jumpTo(position()); // from the first painting on, whichever way it goes
+    };
+    if (document.startViewTransition && !prefersCalm.matches) document.startViewTransition(change);
+    else change();
   };
 
   build();
@@ -246,6 +267,8 @@ export function createColumns({ open, isViewerBusy, isWalkInView }) {
   ).observe(byId('paintings'));
 
   return {
+    position,
+    showAll: () => showAll(true),
     release: () => hold(),
     lookUnderMouse,
     /** Makes sure the wall gets a colour again, even if the same painting is in the middle. */

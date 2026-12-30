@@ -19,7 +19,6 @@ import { createTrail } from './trail.js';
 const SWITCH_AT = 0.55; // of the way to the next painting. More than half, or it could flicker between the two
 const GLIDE_IN = 900; // milliseconds to bring the wall into place
 const GLIDE_OUT = 1300; // milliseconds down to all paintings
-const SPACE_ABOVE_ALL = 28; // pixels left above the heading "All paintings"
 
 const easeInOut = t => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
@@ -39,7 +38,7 @@ function createPanel(index, open) {
   );
   const text = element(
     'div',
-    {},
+    { className: 'label' },
     element('h3', { textContent: titleOf(work) }),
     element('p', { textContent: detailsOf(work) }),
     element('a', { className: 'pill', href: emailAbout(work), textContent: 'Ask about this painting' }),
@@ -54,8 +53,10 @@ function createPanel(index, open) {
  * @param {(index: number, picture: HTMLImageElement) => void} gallery.open shows a painting in full view
  * @param {() => boolean} gallery.isViewerOpen
  * @param {() => void} gallery.onViewChange the walk comes into view, or leaves it
+ * @param {() => void} gallery.onLeave the visitor wants to see all paintings
+ * @param {() => number} gallery.positionOfAll how far to scroll to get there
  */
-export function createWalk({ open, isViewerOpen, onViewChange }) {
+export function createWalk({ open, isViewerOpen, onViewChange, onLeave, positionOfAll }) {
   const walk = byId('walk');
   const panels = chosenWorks.map(index => createPanel(index, open));
   const last = panels.length - 1;
@@ -91,11 +92,6 @@ export function createWalk({ open, isViewerOpen, onViewChange }) {
 
   const stepLength = () => (walk.offsetHeight - wall.offsetHeight) / Math.max(1, last);
   const positionOf = stop => scrollY + walk.getBoundingClientRect().top + stop * stepLength();
-  const positionOfAll = () => {
-    const heading = document.querySelector('.all-head');
-    const padding = parseFloat(getComputedStyle(heading).paddingTop);
-    return scrollY + heading.getBoundingClientRect().top + padding - SPACE_ABOVE_ALL;
-  };
 
   /** Looks at how far the page is scrolled, and shows what belongs there. */
   const update = () => {
@@ -161,6 +157,7 @@ export function createWalk({ open, isViewerOpen, onViewChange }) {
   /** Down to all paintings. The one that is up stays up, and leaves with the wall. */
   const leave = async () => {
     letGo();
+    onLeave();
     if (prefersCalm.matches) return jumpTo(positionOfAll());
     held = current;
     if (scrollY < positionOf(last)) jumpTo(positionOf(last));

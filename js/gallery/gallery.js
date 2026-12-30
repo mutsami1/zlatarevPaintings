@@ -29,5 +29,7 @@ export function startGallery() {
     open: viewer.open,
     isViewerOpen: viewer.isOpen,
     onViewChange: columns.forgetColour,
+    onLeave: columns.showAll,
+    positionOfAll: columns.position,
   });
 }
