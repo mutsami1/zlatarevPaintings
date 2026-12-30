@@ -14,15 +14,15 @@ import { startSweeps } from './scroll-effects/sweeps.js';
 import { startStatement } from './scroll-effects/statement.js';
 import { startArrivals, startDrift, startScrollHint } from './scroll-effects/arrivals.js';
 
-startOpening();
-startContact();
-startGallery();
-startScrollHint();
-
+const parts = [startOpening, startContact, startGallery, startScrollHint];
 if (!prefersCalm.matches) {
   document.documentElement.classList.add('moves'); // the css only hides or moves things when this is there
-  startSweeps();
-  startStatement();
-  startArrivals();
-  startDrift();
+  parts.push(startSweeps, startStatement, startArrivals, startDrift);
+}
+for (const start of parts) {
+  try {
+    start();
+  } catch (error) {
+    reportError(error); // a problem in one part must not take the others down with it
+  }
 }

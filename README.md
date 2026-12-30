@@ -52,6 +52,9 @@ the first run, or later put `"featured": 1`, `2`, `3` ... on the paintings you w
 
 ## Going live
 
+After any change to a css or js file, or to `works.js`, first run `python tools/stamp.py`. It gives changed files a new
+address, so that nobody gets the new page with old scripts from the memory of their browser.
+
 The site is hosted with GitHub Pages: every push to `main` updates https://mutsami1.github.io/zlatarevPaintings/
 after a minute or two.
 
