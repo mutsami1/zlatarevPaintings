@@ -117,7 +117,12 @@ h1 span {
 }
 
 @media (max-width: 640px) {
+  /* no room to spare, and fingers cannot draw anyway */
+  #again {
+    display: none;
+  }
   h1 {
+    margin-top: auto;
     font-size: min(33vw, 24svh);
     white-space: normal;
     width: min-content;

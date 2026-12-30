@@ -356,27 +356,34 @@
   .wall h2 {
     font-size: 27vw;
   }
+  /* picture above text, both in the middle. The pictures share one height, so that the text hangs still from one to the
+     next: what the dashes and the text leave free, but no more than all of them can fill */
   .work {
+    --free: calc(100vh - 236px);
+    --free: calc(100svh - 236px);
+    --picture: min(var(--free), (100vw - 2 * var(--gutter)) * 1.31);
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--picture) auto;
     align-content: center;
-    /* one place for every picture, and room for a title of two lines, so that nothing moves from one to the next */
-    grid-template-rows: 56vh 180px;
-    gap: 24px;
-    padding: 20px var(--gutter);
+    justify-items: center;
+    gap: 20px;
+    padding: 56px var(--gutter) 20px;
   }
   .label {
     display: block;
+    justify-items: center;
+    text-align: center;
   }
   .work .hang {
     align-self: end;
-    justify-self: start;
-    width: min(100%, calc(56vh * var(--ratio)), var(--max-width));
+    justify-self: center;
+    width: min(100%, calc(var(--picture) * var(--ratio)), var(--max-width));
   }
   .work h3 {
-    font-size: 44px;
+    font-size: min(44px, 9.4vw); /* "Canoes at the edge of the sea" just fits on one line */
   }
   .work p {
-    margin: 8px 0 18px;
+    margin: 8px 0 16px;
   }
   /* no room for thumbnails: the trail is a row of dashes along the top */
   .trail {
