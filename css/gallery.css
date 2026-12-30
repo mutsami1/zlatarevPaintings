@@ -36,6 +36,10 @@
   overflow: hidden;
   overflow: clip;
 }
+/* on a touch screen: once the wall is in place, swipes change the painting (js/gallery/swipe.js) */
+.room.in-place {
+  touch-action: pinch-zoom;
+}
 .work {
   position: absolute;
   inset: 0;

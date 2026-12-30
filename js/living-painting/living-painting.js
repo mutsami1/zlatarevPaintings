@@ -1,4 +1,4 @@
-/* A canvas that paints itself, stroke by stroke, and then rests. Visitors can paint on it at any time. */
+/* A canvas that paints itself, stroke by stroke, and then rests. Visitors can paint on it at any time, with a mouse or a pen. */
 
 import { prefersCalm, clamp } from '../browser.js';
 import { Brush } from './brush.js';
@@ -173,6 +173,7 @@ export function livingPainting(root, { palettes, strokes, room, delay = 0 }) {
       return [(event.clientX - box.left) / brush.width, (event.clientY - box.top) / brush.height];
     };
     canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') return; // a finger scrolls the page
       if (event.button || !brush) return;
       const secondColour = (visitorColour + 1 + randomInt(5)) % 6;
       visitorStroke = brush.load(brush.between(...VISITOR_STROKE), visitorColour, secondColour, true);

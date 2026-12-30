@@ -7,7 +7,6 @@
   width: 100%;
   height: 100%;
   z-index: 1;
-  touch-action: pan-y;
 }
 /* the mouse pointer over the two paintings: one solid dot, dark on the light canvas and pink on the dark one. The thin ring
    keeps it visible on paint of the same colour. A real cursor image, so it never lags behind the hand */
