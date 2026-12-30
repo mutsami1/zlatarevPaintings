@@ -35,7 +35,8 @@ window.WORKS = [
   "image": "images/two-sunflowers.jpg",
   "small": "images/two-sunflowers-small.jpg",
   "w": 1529,
-  "h": 2000
+  "h": 2000,
+  "tiny": "images/two-sunflowers-tiny.jpg"
  },
  {
   "source": "Fishes 50-70cm.jpg",
@@ -180,7 +181,8 @@ window.WORKS = [
   "image": "images/canoes-at-the-edge-of-the-sea.jpg",
   "small": "images/canoes-at-the-edge-of-the-sea-small.jpg",
   "w": 1410,
-  "h": 2000
+  "h": 2000,
+  "tiny": "images/canoes-at-the-edge-of-the-sea-tiny.jpg"
  },
  {
   "source": "Ball game in the summer 60-80cm.jpg",
@@ -205,7 +207,8 @@ window.WORKS = [
   "image": "images/enchanted-forest.jpg",
   "small": "images/enchanted-forest-small.jpg",
   "w": 1494,
-  "h": 2000
+  "h": 2000,
+  "tiny": "images/enchanted-forest-tiny.jpg"
  },
  {
   "source": "Blue fish 40-50cm.JPG",
@@ -242,7 +245,8 @@ window.WORKS = [
   "image": "images/underwater-bioformes.jpg",
   "small": "images/underwater-bioformes-small.jpg",
   "w": 1384,
-  "h": 2000
+  "h": 2000,
+  "tiny": "images/underwater-bioformes-tiny.jpg"
  },
  {
   "source": "Pear tree 65-105cm.JPG",
@@ -291,7 +295,8 @@ window.WORKS = [
   "image": "images/fairy-tale.jpg",
   "small": "images/fairy-tale-small.jpg",
   "w": 1385,
-  "h": 2000
+  "h": 2000,
+  "tiny": "images/fairy-tale-tiny.jpg"
  },
  {
   "source": "Old guitar 45-60cm.JPG",

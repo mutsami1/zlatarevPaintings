@@ -95,18 +95,71 @@
     panel.style.setProperty('--r', w.w / w.h); panel.style.setProperty('--cap', w.w * 1.4 + 'px'); panel.style.setProperty('--c', w.wall);
     hang.onclick = () => enter(i, hang.firstChild); return { i, panel, hang, text };
   });
-  walk.append(...panels.map(p => p.panel));
+  // the trail beside it: a thumbnail for each of them and the way out to all paintings, on a line that fills in as you go
+  const spot = k => scrollY + walk.getBoundingClientRect().top + k * (panels[0].panel.offsetHeight + parseFloat(getComputedStyle(panels[0].panel).marginBottom)); // where painting k hangs
+  const go = top => scrollTo({ top, behavior: 'instant' });
+  const stops = chosen.map((i, k) => {
+    const w = works[i], b = el('button', { type: 'button', ariaLabel: `Go to ${w.title}` }, el('img', { src: w.tiny || w.small, alt: '', decoding: 'async' }), el('span', { textContent: w.title }));
+    b.style.setProperty('--r', w.w / w.h); b.onclick = () => visit(k); b.onpointerenter = b.onfocus = () => { panels[k].hang.firstChild.loading = 'eager'; }; return b;
+  });
+  const out = el('button', { type: 'button', className: 'out', textContent: `All ${n}`, ariaLabel: `Go to all ${n} paintings` });
+  out.onclick = () => visit(stops.length);
+  const trail = el('nav', { className: 'trail', ariaLabel: 'Chosen paintings' }, el('div', {}, ...stops, out));
+  walk.append(trail, ...panels.map(p => p.panel));
   let facing = -1;
+  /* choosing one from the trail: the painting on the wall fades back, the wall takes the new colour, and the chosen one comes up.
+     The page moves while the wall is empty, so the ones in between never rush past */
+  const AWAY = 500, ARRIVE = 1100; // how long that takes, in thousandths of a second
+  let aim = null, veil = 1, lift = 0, turn = 0; // aim: where the trail is taking you. veil, lift: how present the painting is, and how far below its place
+  const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, settle = t => 1 - (1 - t) ** 3;
+  const over = (ms, step) => { // runs step(0 to 1); false if something else took over
+    const mine = turn, t0 = performance.now();
+    return new Promise(done => requestAnimationFrame(function tick(t) {
+      if (mine !== turn) return done(false);
+      const p = Math.max(0, Math.min(1, (t - t0) / ms)); step(p); p < 1 ? requestAnimationFrame(tick) : done(true);
+    }));
+  };
+  const roll = (to, ms) => { const from = scrollY; return over(ms, p => { go(from + (to - from) * ease(p)); stroll(); }); };
+  const visit = async k => {
+    const head = document.querySelector('.all-head'), gallery = () => scrollY + head.getBoundingClientRect().top + parseFloat(getComputedStyle(head).paddingTop) - 28;
+    const last = panels.length - 1, leaves = k > last;
+    if (calm.matches) return go(leaves ? gallery() : spot(k));
+    turn++; aim = k; trail.classList.add('led'); const down = spot(k) >= scrollY ? 1 : -1;
+    if (!leaves) panels[k].hang.firstChild.loading = 'eager';
+    const near = Math.max(spot(0), Math.min(spot(last), scrollY)); // only just arriving at the walk, or leaving it: to its nearest end first
+    if (Math.abs(near - scrollY) > 4 && !await roll(near, 700)) return;
+    if (leaves ? scrollY < spot(last) - 4 : Math.abs(spot(k) - scrollY) > 4) {
+      const v = veil, l = lift;
+      if (!await over(AWAY * v, p => { veil = v * (1 - ease(p)); lift = l - down * 3 * ease(p); stroll(); })) return;
+      go(spot(Math.min(k, last))); stroll();
+      if (!leaves) {
+        const mine = turn; await Promise.race([panels[k].hang.firstChild.decode().catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // a slow connection
+        if (mine !== turn) return;
+      }
+    }
+    if (leaves) { if (!await roll(gallery(), 1500)) return; veil = 1; lift = 0; }
+    else { const v = veil; if (!await over(ARRIVE, p => { veil = v + (1 - v) * settle(p); lift = v < 1 ? down * 7 * (1 - settle(p)) * (1 - v) : 0; stroll(); })) return; }
+    aim = null; trail.classList.remove('led'); stroll();
+  };
+  const own = () => { // they scroll by themselves in the middle of it: let them
+    if (aim === null) return;
+    turn++; aim = null; trail.classList.remove('led'); const v = veil, l = lift; over(350, p => { veil = v + (1 - v) * p; lift = l * (1 - p); stroll(); });
+  };
+  addEventListener('wheel', own, { passive: true }); addEventListener('touchmove', own, { passive: true });
+  addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End)/.test(e.key)) own(); });
   const stroll = () => { // the next painting comes up from below while the one on the wall fades back
     const H = innerHeight, tops = panels.map(p => p.panel.getBoundingClientRect().top), end = walk.getBoundingClientRect().bottom;
     const q = tops.map(t => Math.max(0, Math.min(1, 1 - t / H)));
     if (!calm.matches) panels.forEach(({ panel, hang }, k) => {
       const out = q[k + 1] || 0, here = Math.min(1, Math.max(0, q[k] * 1.7 - .5)) * Math.max(0, 1 - out * 1.7);
-      panel.style.opacity = here.toFixed(3); panel.style.visibility = here ? '' : 'hidden';
-      hang.style.transform = `translateY(${(-out * 5).toFixed(2)}vh) scale(${(.86 + .14 * q[k] - .07 * out).toFixed(4)})`;
+      panel.style.opacity = (here * veil).toFixed(3); panel.style.visibility = here * veil ? '' : 'hidden';
+      hang.style.transform = `translateY(${(-out * 5 + lift).toFixed(2)}vh) scale(${(.86 + .14 * q[k] - .07 * out - .05 * (1 - veil)).toFixed(4)})`;
     });
+    const led = aim !== null; // the trail shows where you are going at once
+    stops.forEach((b, k) => b.style.setProperty('--q', led ? +(k <= aim) : q[k].toFixed(3))); out.style.setProperty('--q', led ? +(aim >= stops.length) : Math.max(0, Math.min(1, 1.5 - end / H)).toFixed(3));
+    const at = led ? Math.min(aim, stops.length - 1) : Math.max(0, q.findLastIndex(v => v > .5)); stops.forEach((b, k) => { if (k === at) b.ariaCurrent = 'true'; else b.removeAttribute('aria-current'); });
     const on = end > H * .45; if (on !== walking) { walking = on; facing = passing = -1; }
-    const k = Math.max(0, q.findLastIndex(v => v > .5)); if (on && k !== facing && !viewer.open) { facing = k; colour(works[panels[k].i]); }
+    const k = at; if (on && k !== facing && !viewer.open && !(led && aim >= stops.length)) { facing = k; colour(works[panels[k].i]); }
   };
   let queued = false; const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; stroll(); }); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
@@ -165,8 +218,8 @@
     const more = $('more'), label = () => { more.textContent = all ? 'Show fewer' : `Show all ${n}`; more.ariaExpanded = all; };
     more.onclick = () => { all = !all; hold(null, null); build(); label(); }; label();
     walk.addEventListener('focusin', e => { // reached with the keyboard: walk up to that painting
-      const p = panels.find(p => p.panel.contains(e.target));
-      if (!leaving && !viewer.open && e.target.matches(':focus-visible')) scrollTo({ top: scrollY + walk.getBoundingClientRect().top + panels.indexOf(p) * innerHeight * 1.45, behavior: 'instant' });
+      const p = panels.find(p => p.panel.contains(e.target)); if (!p) return;
+      if (!leaving && !viewer.open && e.target.matches(':focus-visible')) go(spot(panels.indexOf(p)));
     });
     stroll();
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }, { rootMargin: '100px' }).observe(wall);

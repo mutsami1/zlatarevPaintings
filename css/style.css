@@ -74,6 +74,22 @@ h1 span{display:inline-block;white-space:nowrap}
 .work img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;box-shadow:0 1px 2px rgb(20 10 25/.4),0 28px 50px -18px rgb(20 10 25/.6)}
 .work h3{font:850 clamp(44px,5.4vw,92px)/.88 var(--display);text-wrap:balance}
 .work p{margin:16px 0 26px;font-size:18px}
+/* the trail: where you are in the walk. It hangs beside the paintings for as long as the walk lasts */
+.walk{position:relative}
+.trail{position:absolute;z-index:2;top:0;bottom:0;left:var(--gutter);pointer-events:none}
+.trail>div{--t:min(40px,6svh);--gap:min(36px,4.4svh);position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center;justify-items:center;gap:var(--gap);width:44px}
+.trail button{position:relative;display:grid;place-items:center;min-width:44px;padding:0;border:0;background:none;color:inherit;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.trail img{display:block;width:calc(var(--t)*.8);aspect-ratio:var(--r);object-fit:cover;opacity:.55;transition:opacity .5s,width .6s cubic-bezier(.3,.6,.2,1)}
+.trail [aria-current] img{opacity:1;width:calc(var(--t)*1.1)}
+/* the line from the thumbnail above to this one: a faint one, and a full one that grows over it */
+.trail button+button::before,.trail button+button::after{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 8px);width:2px;height:calc(var(--gap) - 16px);border-radius:1px;background:var(--ink);opacity:.16}
+.trail button+button::after{opacity:.5;transform:scaleY(var(--q,0));transform-origin:top}
+.trail.led button::after{transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.trail .out{min-height:32px;align-items:start;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.trail span{position:absolute;left:calc(100% + 8px);padding:5px 12px;background:var(--ink);color:#fff;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .2s,transform .25s,visibility .2s;pointer-events:none}
+.trail button:focus-visible span{opacity:1;visibility:visible;transform:none}
+@media(hover:hover){.trail button:hover span{opacity:1;visibility:visible;transform:none}.trail button:hover img{opacity:1}.trail .out:hover{text-decoration-color:currentColor}}
+@media(min-width:641px){.work{padding-left:calc(var(--gutter) + 44px + clamp(20px,2.4vw,40px))}}
 .all-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding:16vh var(--gutter) 24px}
 .all-head h3{font:850 clamp(44px,6.4vw,100px)/.85 var(--display)}
 .columns{--gap:clamp(8px,1vw,16px);display:flex;gap:var(--gap);height:100vh;height:100svh;overflow:hidden;padding:0 var(--gap);-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
@@ -169,6 +185,15 @@ dialog[open]{display:flex;flex-direction:column}
   .work{grid-template-columns:minmax(0,1fr);align-content:center;gap:24px;padding:20px var(--gutter)}
   .work .hang{justify-self:start;width:min(100%,calc(56vh*var(--r)),var(--cap))}
   .work h3{font-size:44px}.work p{margin:8px 0 18px}
+  /* no room for thumbnails: the trail is a row of dashes along the top */
+  .trail{right:var(--gutter)}
+  .trail>div{display:flex;align-items:flex-start;padding-top:10px;gap:6px;width:100%}
+  .trail button{flex:1;min-width:0;height:44px}
+  .trail img,.trail span{display:none}
+  .trail button:not(.out)::before,.trail button:not(.out)::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1.5px);bottom:auto;width:auto;height:3px;background:var(--ink);opacity:.16}
+  .trail button:not(.out)::after{opacity:.6;transform:scaleX(var(--q,0));transform-origin:left}
+  .trail .out{flex:none;align-items:center;padding-left:10px;text-decoration-color:currentColor}
+  .trail .out::before,.trail .out::after{display:none}
   dialog{--bar:128px}
   .bar{flex-wrap:wrap;gap:10px}.bar p{flex:1 0 100%}.bar .pill{margin-right:auto;padding:0 14px;min-height:44px;font-size:15px}.bar .steps{gap:6px}.bar .steps button{width:44px;height:44px}
   .contact{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
