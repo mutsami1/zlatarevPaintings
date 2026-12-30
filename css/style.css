@@ -1,0 +1,178 @@
+/* Sofia Sans: drawn by Bulgarian type designers for the city of Sofia. Latin + Cyrillic. */
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Sofia XC";src:url(../fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia XC";src:url(../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+:root{
+  color-scheme:light;
+  --ink:#2a1038;      /* aubergine: all text */
+  --ground:#fff;      /* primed canvas */
+  --field:#f7bd12;    /* cadmium yellow: the statement */
+  --petal:#f6c9da;    /* text on aubergine */
+  --edge:min(22vh,34vw); /* height of the stroke between sections */
+  --gutter:clamp(18px,4vw,64px);
+  --display:"Sofia XC","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+main{overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h2{font:800 clamp(40px,5.5vw,76px)/.95 var(--display)}
+
+/* the faint weave of canvas: in the opening and About, and in the sweep that leads into About (js/scroll.js).
+   The paintings, the yellow statement and Contact stay flat */
+.hero,.about{--thread:rgb(42 16 56/.03);background-image:repeating-linear-gradient(180deg,var(--thread) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--thread) 0 1px,transparent 1px 4px)}
+.hero,.about{background-color:var(--ground)}
+.edge rect{fill:var(--thread,transparent)}
+
+/* opening: the painting lies over the whole screen, the name included */
+.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column}
+.hero nav{position:relative;z-index:3;align-self:flex-end;display:flex;gap:clamp(18px,3vw,40px);padding:10px var(--gutter)}
+.hero nav a{padding:10px 0;text-decoration:none;font-weight:600}
+.hero nav a:hover{text-decoration:underline}
+.hero canvas,.contact canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.live{z-index:1}
+.bloom{z-index:2;pointer-events:none;opacity:0}
+#again{position:relative;z-index:3;align-self:flex-end;margin:auto var(--gutter) 6px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:24px;background:var(--ground);font-size:16px;font-weight:600;white-space:nowrap;touch-action:manipulation;transition:background-color .2s,color .2s}
+@media(hover:hover){#again:hover{background:var(--ink);color:#fff}}
+#again:active{background:var(--field);color:var(--ink)}
+h1{font:850 min(19.6vw,40svh)/.8 var(--display);padding:.12em var(--gutter) .13em;white-space:nowrap;margin-left:-.02em;clip-path:inset(0 -1em 0 0)}
+h1 span{display:inline-block;white-space:nowrap}
+.moves h1 span span{animation:rise 1.3s cubic-bezier(.16,.8,.24,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes rise{from{transform:translateY(115%)}}
+
+/* a quiet hint that there is more below; js/scroll.js fades it out with the first bit of scrolling */
+.down{position:relative;z-index:3;align-self:center;display:grid;place-items:center;width:56px;height:52px;margin:-6px 0 10px}
+.down svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 2.8s ease-in-out 1.6s infinite}
+.moves .down svg{animation:rise-in .9s ease 1.4s backwards,nudge 2.8s ease-in-out 2.4s infinite}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(7px)}}
+@keyframes rise-in{from{opacity:0}}
+
+/* each section is brushed over the last in one broad sweep (js/scroll.js) */
+.wall,.statement,.about,.contact{position:relative;z-index:1}
+.edge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:var(--edge);pointer-events:none;overflow:hidden}
+
+/* the wall. Its colour comes from the painting in front of you: the one in the walk, the one you point at, or the one
+   passing the middle of the columns */
+.wall{background-color:var(--wall,#e9e4ee);transition:background-color 1.6s ease;padding:clamp(28px,5vh,56px) 0 calc(var(--edge) + 3vh)}
+.wall .edge{fill:var(--wall,#e9e4ee);transition:fill 1.6s ease}
+.wall h2{font-size:min(17vw,25svh);font-weight:850;line-height:.8;padding:.05em var(--gutter) .14em;margin-left:-.02em;white-space:nowrap}
+.medium{padding:0 var(--gutter) 22px;font-size:20px}
+/* the walk: chosen works, one at a time. Each stays on the wall until the next has taken its place (js/main.js) */
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:24px;background:none;color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:background-color .2s,color .2s}
+@media(hover:hover){.pill:hover{background:var(--ink);color:#fff}}
+.pill:active{background:var(--field);color:var(--ink)}
+.work{position:sticky;top:0;height:100vh;height:100svh;padding:3vh var(--gutter);display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);align-items:center;gap:clamp(28px,5vw,90px);background:var(--c)}
+.moves .work{background:none}
+.work:not(:last-child){margin-bottom:45vh}
+.work .hang{justify-self:end;display:block;width:min(100%,calc(80vh*var(--r)),var(--cap));padding:0;border:0;background:none;cursor:zoom-in}
+.work img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;box-shadow:0 1px 2px rgb(20 10 25/.4),0 28px 50px -18px rgb(20 10 25/.6)}
+.work h3{font:850 clamp(44px,5.4vw,92px)/.88 var(--display);text-wrap:balance}
+.work p{margin:16px 0 26px;font-size:18px}
+.all-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding:16vh var(--gutter) 24px}
+.all-head h3{font:850 clamp(44px,6.4vw,100px)/.85 var(--display)}
+.columns{--gap:clamp(8px,1vw,16px);display:flex;gap:var(--gap);height:100vh;height:100svh;overflow:hidden;padding:0 var(--gap);-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.column{flex:1;will-change:transform}
+.columns.all{height:auto;overflow:visible;align-items:flex-start;-webkit-mask:none;mask:none}
+.columns.all .column{will-change:auto}
+.column button{position:relative;display:block;width:100%;margin:0 0 var(--gap);padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.column button:focus-visible{outline-offset:-5px;outline-color:#fff}
+.column img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.column span{position:absolute;left:0;bottom:0;max-width:100%;padding:9px 16px 8px;background:var(--wall);text-align:left;font-size:15px;line-height:1.3;opacity:0;transform:translateY(100%);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.column b{display:block;font:750 24px/1.05 var(--display)}
+.column button:focus-visible span{opacity:1;transform:none}
+@media(hover:hover){.column button:hover span{opacity:1;transform:none}.column button:hover img{transform:scale(1.025)}}
+
+.steps{display:flex;align-items:center;gap:8px}
+.steps button{flex:none;width:48px;height:48px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;display:grid;place-items:center;touch-action:manipulation;transition:background-color .2s,color .2s}
+@media(hover:hover){.steps button:hover{background:var(--ink);color:#fff}}
+.steps button:active{background:var(--field);color:var(--ink)}
+.steps svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* statement */
+.statement{background-color:var(--field);padding:clamp(84px,11vw,150px) var(--gutter) calc(var(--edge) + 9vh);display:grid;gap:.8em;font:600 clamp(28px,3.7vw,54px)/1.12 var(--display)}
+.statement p{max-width:34em}
+.statement .last{font-weight:850;font-size:clamp(56px,10.4vw,170px);line-height:.86;max-width:none;padding-top:.25em;text-wrap:balance}
+
+.statement .edge{fill:var(--field)}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px clamp(40px,8vw,130px);padding:clamp(84px,9vw,130px) var(--gutter) calc(var(--edge) + 9vh)}
+.about .edge{fill:var(--ground)}
+.about h2{margin-bottom:.5em}
+.about p{max-width:34em;font-size:20px}
+.about p+p{margin-top:1em}
+.about h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.places{list-style:none;font:800 clamp(38px,5vw,68px)/.98 var(--display)}
+
+/* things that arrive as you reach them; only hidden when js/scroll.js is running */
+.moves .fade{opacity:0;translate:0 28px;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.7,.2,1)}
+.moves .in .fade{opacity:1;translate:0 0}
+/* the countries come in like a staircase, one from the left, the next from the right: 6 steps of .24s + 1.5s = 2.94s in all */
+.moves .places li{opacity:0;translate:calc(var(--side)*min(26vw,300px)) 0}
+.moves .places.arrive li{opacity:1;translate:0 0;transition:opacity 1.2s ease-in-out,translate 1.5s cubic-bezier(.25,.6,.25,1);transition-delay:calc(var(--i)*.24s)}
+
+/* contact */
+.contact .edge{fill:var(--ink)}
+/* a second painting closes the page, on a dark ground. Its canvas reaches up into the sweep above the section,
+   and js/scroll.js trims it to the shape of that sweep */
+.moves .contact canvas{top:calc(1px - var(--edge));bottom:auto;height:calc(100% + var(--edge) - 1px)}
+.contact{isolation:isolate;min-height:100vh;min-height:100svh;color:var(--petal);padding:0 var(--gutter) 24px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;gap:0 clamp(32px,6vw,100px);background-color:var(--ink)}
+.contact h2{font-size:min(17vw,34svh);font-weight:850;line-height:.8;margin-left:-.02em;padding:56svh 0 .1em}
+/* the word is drawn as a shape (outlines of the same font): text this large gets coloured, soft edges on Windows.
+   To change the word, remove class "drawn" and the svg in index.html, and it is ordinary text again */
+.contact .drawn{position:relative;color:transparent}
+.drawn svg{position:absolute;left:0;bottom:calc(.1em + 0.1000em);height:1em;width:2.5950em;overflow:visible;fill:var(--petal);pointer-events:none}
+.reach{position:relative;z-index:3;justify-self:end;padding-bottom:10px}
+.mail{display:inline-block;font:700 clamp(32px,3.2vw,46px)/1.1 var(--display);text-decoration:none;padding:4px 0}
+.mail:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.contact dl{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:24px}
+.contact dt{font-size:16px}
+.contact dd{font-size:20px}
+/* phone numbers are plain text; phones and tablets also get a button that copies them (js/main.js) */
+.contact dd{display:flex;align-items:center;gap:14px;min-height:44px}
+.copy{display:none}
+@media(hover:none) and (pointer:coarse){
+  .copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:22px;background:none;font-size:15px;font-weight:600;touch-action:manipulation;transition:background-color .2s,color .2s}
+  .copy.done{background:var(--field);border-color:var(--field);color:var(--ink)}
+}
+.copy svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.copy .i-done,.copy.done .i-copy{display:none}.copy.done .i-done{display:inline}
+.foot{position:relative;z-index:3;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(24px,4vh,44px);font-size:16px}
+
+/* full view: the page behind cannot scroll, and its scrollbar is gone, until the painting is closed */
+html.looking{overflow:hidden}
+dialog,.stage{overscroll-behavior:contain}
+dialog{--bar:112px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--wall,#e9e4ee);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;padding:16px}
+/* --cap keeps a small photo from being blown up until it blurs */
+.stage img{margin:auto;width:min(100%,calc((100vh - var(--bar))*var(--r)),var(--cap));width:min(100%,calc((100dvh - var(--bar))*var(--r)),var(--cap));aspect-ratio:var(--r);cursor:zoom-in}
+.stage.close-up{padding:0}
+.stage.close-up img{width:max(100%,min(max(200vw,1600px),var(--cap)*1.2));flex:none;cursor:zoom-out}
+/* the painting grows from its place on the wall */
+::view-transition-group(painting){animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.7,.15,1);z-index:2}
+::view-transition-old(painting),::view-transition-new(painting){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--gutter) 16px}
+.bar p{font-size:16px;line-height:1.35;margin-right:auto}
+.bar b{display:block;font:750 26px/1.05 var(--display)}
+
+@media(max-width:640px){
+  h1{font-size:min(33vw,24svh);white-space:normal;width:min-content;line-height:.86}
+  .wall h2{font-size:27vw}
+  .work{grid-template-columns:minmax(0,1fr);align-content:center;gap:24px;padding:20px var(--gutter)}
+  .work .hang{justify-self:start;width:min(100%,calc(56vh*var(--r)),var(--cap))}
+  .work h3{font-size:44px}.work p{margin:8px 0 18px}
+  dialog{--bar:128px}
+  .bar{flex-wrap:wrap;gap:10px}.bar p{flex:1 0 100%}.bar .pill{margin-right:auto;padding:0 14px;min-height:44px;font-size:15px}.bar .steps{gap:6px}.bar .steps button{width:44px;height:44px}
+  .contact{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
+  .contact h2{font-size:32vw;padding-top:44svh}
+  .reach{justify-self:start;padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
