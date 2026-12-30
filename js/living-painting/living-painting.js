@@ -159,11 +159,9 @@ export function livingPainting(root, { palettes, strokes, room, delay = 0, chang
     const deadline = performance.now() + MIXING_TIME;
     while (strokesMixed < brush.strokes.length) {
       const stroke = brush.strokes[strokesMixed];
-      const isUnfinished = stroke === waiting[0] && pointsPainted > 0;
-      const end = isUnfinished ? pointsPainted : stroke.points.length;
+      const end = stroke.points.length;
       if (!pointsMixed) pointsMixed = 1;
       if (pointsMixed >= end) {
-        if (isUnfinished) break;
         strokesMixed++;
         pointsMixed = 0;
         continue;
@@ -230,12 +228,13 @@ export function livingPainting(root, { palettes, strokes, room, delay = 0, chang
     frameRequest = 0;
     const seconds = Math.min(0.05, (time - lastFrame) / 1000);
     lastFrame = time;
-    if (visitorStroke || !isOnScreen) return;
+    if (!isOnScreen) return;
     if (waiting.length) paint(seconds);
     const hasJustFinished = !waiting.length && phase === 'rest' && !timer;
     if (hasJustFinished && changesColour && !isStill) rest(FIRST_REST);
-    if (phase === 'mix') mix();
-    if (waiting.length || phase === 'mix') frameRequest = requestAnimationFrame(frame);
+    const isMixing = () => phase === 'mix' && !visitorStroke; // not while the visitor is still adding to it
+    if (isMixing()) mix();
+    if (waiting.length || isMixing()) frameRequest = requestAnimationFrame(frame);
   };
 
   const wake = () => {
@@ -301,7 +300,6 @@ export function livingPainting(root, { palettes, strokes, room, delay = 0, chang
     };
     live.addEventListener('pointerdown', event => {
       if (event.button || !brush) return;
-      cutShort();
       strokesMixed = pointsMixed = 0; // the painting is changing: a mix under way starts again
       const secondColour = (visitorColour + 1 + randomInt(5)) % 6;
       visitorStroke = brush.load(brush.between(...VISITOR_STROKE), visitorColour, secondColour, true);
